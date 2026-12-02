@@ -30,7 +30,6 @@
     function ficha(id){
       var c=CORTES[id]; actual=id;
       $('[data-f=cat]').textContent=c.cat; $('[data-f=n]').textContent=c.n;
-      var fi=$('[data-f=img]'); if(fi&&fi.getAttribute('src')!==c.f){fi.classList.add('cambia');fi.onload=function(){fi.classList.remove('cambia')};fi.src=c.f;fi.alt=c.n;}
       $('[data-f=p]').innerHTML=c.p.map(function(x){return '<li>'+x+'</li>'}).join('');
       $('[data-f=u]').innerHTML=c.u.map(function(x){return '<li>'+x+'</li>'}).join('');
       $$('.corte').forEach(function(e){e.setAttribute('aria-selected',String(e.dataset.corte===id))});
