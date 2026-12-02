@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu pedido · Mi Ternerita</title>
+<meta name="description" content="Prepara tu pedido de carne y envíalo por WhatsApp a Mi Ternerita. Recogida y pago en la tienda.">
+<meta name="theme-color" content="#1d1b18">
+<meta property="og:title" content="Tu pedido · Mi Ternerita">
+<meta property="og:description" content="Prepara tu pedido de carne y envíalo por WhatsApp a Mi Ternerita. Recogida y pago en la tienda.">
+<meta property="og:image" content="img/fachada-1400.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body data-page="pedido.html">
+<a class="saltar" href="#main">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab-in">
+    <a class="marca" href="./" aria-label="Mi Ternerita, inicio"><span class="marca-1">Mi Ternerita</span><span class="marca-2">Carnicería · Lugo</span></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menú</span></button>
+    <nav id="menu" class="menu">
+      <a href="./">Inicio</a><a href="cortes.html">Cortes</a><a href="combos.html">Combos</a><a href="tienda.html">La tienda</a>
+      <a class="menu-pedido" href="pedido.html" aria-current=page>Tu pedido <b class="cuenta" data-cuenta hidden>0</b></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="cab-pag">
+  <div class="cont">
+    <h1>Tu pedido</h1>
+    <p>Lo envías por WhatsApp, te confirmamos y lo recoges en Rúa Ourense, 73. Pagas en la tienda.</p>
+  </div>
+</section>
+<section class="pedido">
+  <div class="cont ped-grid">
+    <div class="ped-lista">
+      <h2>Lo que llevas</h2>
+      <ul data-lista></ul>
+      <p class="ped-vacio" data-vacio>Todavía no has añadido nada. <a href="cortes.html">Elige cortes</a> o <a href="combos.html">un combo</a>, o escríbelo abajo en las notas.</p>
+    </div>
+    <form class="ped-form" data-form novalidate>
+      <h2>Tus datos</h2>
+      <label>Nombre<input name="nombre" autocomplete="name" required></label>
+      <label>Teléfono<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +]{9,15}"></label>
+      <div class="ped-fila">
+        <label>Día de recogida<input name="dia" type="date" required></label>
+        <label>Hora aproximada
+          <select name="hora">
+            <option>9:30 a 11:00</option><option>11:00 a 12:30</option><option>12:30 a 14:30</option>
+          </select>
+        </label>
+      </div>
+      <label>Notas (cortes, grosor, algo que no está en la web)<textarea name="notas" rows="3"></textarea></label>
+      <p class="ped-error" data-error hidden></p>
+      <button class="btn btn-oro" type="submit">Enviar pedido por WhatsApp</button>
+      <p class="ped-legal">Recogida en tienda de lunes a sábado. No pagas nada ahora: el pedido no está hecho hasta que te lo confirmamos. ¿Prefieres llamar? <a href="tel:+34609073488">609 07 34 88</a></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <div class="pie-in">
+    <div>
+      <p class="pie-marca">Mi Ternerita</p>
+      <p class="pie-lema">O bo corte galego</p>
+    </div>
+    <div>
+      <p><a href="https://www.google.com/maps/place/Carnicer%C3%ADa+Mi+Ternerita/@43.0152565,-7.5654644,17z/data=!4m6!3m5!1s0xd31cf760169a36b:0x71256753ac66f068!8m2!3d43.0152565!4d-7.5654644" target="_blank" rel="noopener">Rúa Ourense, 73 (bajo), 27004 Lugo</a></p>
+      <p>Lunes a sábado, 9:30 a 14:30 · Domingo cerrado</p>
+    </div>
+    <div>
+      <p><a href="tel:+34609073488">609 07 34 88</a> · <a href="https://wa.me/34609073488" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p><a href="https://www.instagram.com/miternerita_73/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@miternerita73" target="_blank" rel="noopener">TikTok</a></p>
+    </div>
+  </div>
+  <p class="pie-nota">Web de muestra. Los pedidos se pagan y se recogen en la tienda.</p>
+</footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

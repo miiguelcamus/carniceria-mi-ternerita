@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortes · Mi Ternerita</title>
+<meta name="description" content="Guía de cortes de ternera, cerdo y pollo de Mi Ternerita: para qué sirve cada uno y cómo prepararlo.">
+<meta name="theme-color" content="#1d1b18">
+<meta property="og:title" content="Cortes · Mi Ternerita">
+<meta property="og:description" content="Guía de cortes de ternera, cerdo y pollo de Mi Ternerita: para qué sirve cada uno y cómo prepararlo.">
+<meta property="og:image" content="img/fachada-1400.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body data-page="cortes.html">
+<a class="saltar" href="#main">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab-in">
+    <a class="marca" href="./" aria-label="Mi Ternerita, inicio"><span class="marca-1">Mi Ternerita</span><span class="marca-2">Carnicería · Lugo</span></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menú</span></button>
+    <nav id="menu" class="menu">
+      <a href="./">Inicio</a><a href="cortes.html" aria-current=page>Cortes</a><a href="combos.html">Combos</a><a href="tienda.html">La tienda</a>
+      <a class="menu-pedido" href="pedido.html">Tu pedido <b class="cuenta" data-cuenta hidden>0</b></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="cab-pag">
+  <div class="cont">
+    <h1>Cortes</h1>
+    <p>Toca un corte y te contamos cómo es y cómo lo preparamos nosotros. Pide los kilos que quieras y lo añadimos a tu pedido.</p>
+  </div>
+</section>
+<section class="guia">
+  <div class="cont">
+    <div class="pests" role="tablist" aria-label="Tipo de carne"><button role="tab" class="pest" data-cat="ternera" aria-selected="true">Ternera</button><button role="tab" class="pest" data-cat="cerdo" aria-selected="false">Cerdo</button><button role="tab" class="pest" data-cat="pollo" aria-selected="false">Pollo y picada</button></div>
+    <div class="guia-grid">
+      <div class="pizarra"><div class="pizarra-l" data-panel="ternera"><button class="corte" role="tab" data-corte="chuleta-ternera" aria-selected="false">Chuleta de ternera</button><button class="corte" role="tab" data-corte="solomillo" aria-selected="false">Solomillo de ternera</button><button class="corte" role="tab" data-corte="cadera" aria-selected="false">Cola o cadera</button><button class="corte" role="tab" data-corte="contra" aria-selected="false">Contra de ternera</button><button class="corte" role="tab" data-corte="pez" aria-selected="false">Pez de ternera</button><button class="corte" role="tab" data-corte="llana" aria-selected="false">Llana de ternera</button><button class="corte" role="tab" data-corte="falda-churrasco" aria-selected="false">Falda para churrasco</button><button class="corte" role="tab" data-corte="falda-cocer" aria-selected="false">Falda para cocer</button></div><div class="pizarra-l" data-panel="cerdo" hidden><button class="corte" role="tab" data-corte="chuleta-castanas" aria-selected="false">Chuleta selecta de castañas</button><button class="corte" role="tab" data-corte="chuleta-cerdo" aria-selected="false">Chuleta de cerdo</button><button class="corte" role="tab" data-corte="cinta-iberico" aria-selected="false">Cinta de lomo ibérico</button><button class="corte" role="tab" data-corte="filete-cerdo" aria-selected="false">Filete de cerdo</button></div><div class="pizarra-l" data-panel="pollo" hidden><button class="corte" role="tab" data-corte="pollo-entero" aria-selected="false">Pollo entero</button><button class="corte" role="tab" data-corte="alas" aria-selected="false">Alas de pollo</button><button class="corte" role="tab" data-corte="picada-mixta" aria-selected="false">Carne picada mixta</button></div></div>
+      <article class="ficha" aria-live="polite">
+        <p class="ficha-cat" data-f="cat">Ternera</p>
+        <h2 data-f="n">Elige un corte</h2>
+        <div class="ficha-cols">
+          <div><h3>Cómo es</h3><ul data-f="p"></ul></div>
+          <div><h3>Cómo prepararlo</h3><ul data-f="u"></ul></div>
+        </div>
+        <div class="ficha-pedir">
+          <label for="kg">Cantidad</label>
+          <div class="kg"><button type="button" data-kg="-">−</button><output id="kg">1 kg</output><button type="button" data-kg="+">+</button></div>
+          <button class="btn btn-oro" data-ficha-add disabled>Añadir al pedido</button>
+        </div>
+        <p class="ficha-nota">El precio por kilo te lo confirmamos al preparar el pedido.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="otros papel">
+  <div class="cont">
+    <h2>Hay más en la vitrina</h2>
+    <p>Jarrete, costilla, conejo, zancos, raxo, zorza, chorizos, panceta, charcutería y quesos. Si buscas algo concreto, apúntalo en las notas del pedido o pregúntanos.</p>
+    <p class="otros-pais">¿Lo llamas de otra forma en tu país? Dinos el nombre que usas y te decimos cuál es aquí.</p>
+  </div>
+</section>
+<script>window.CORTES={"chuleta-ternera": {"n": "Chuleta de ternera", "p": ["Excelente presentación", "Muy buen sabor", "Equilibrio ideal"], "u": ["Chuletón a la brasa", "A la sartén con mantequilla", "Asada con sal"], "cat": "Ternera"}, "solomillo": {"n": "Solomillo de ternera", "p": ["Corte tierno", "Carne magra", "Textura suave y sedosa"], "u": ["Filetes a la plancha", "Empanizado", "Medallones"], "cat": "Ternera"}, "cadera": {"n": "Cola o cadera", "p": ["Corte de alta calidad", "Jugoso y magro", "Gran versatilidad"], "u": ["Filetes a la plancha", "Salteados con verduras", "Churrascos tiernos"], "cat": "Ternera"}, "contra": {"n": "Contra de ternera", "p": ["Pieza grande y limpia", "Bajo contenido en grasa", "Alto rendimiento"], "u": ["Filetes a la plancha", "Empanizados", "Filetes para cachopos"], "cat": "Ternera"}, "pez": {"n": "Pez de ternera", "p": ["Pieza magra", "Sin nervios centrales", "Textura muy tierna"], "u": ["Filetes a la plancha", "Al horno con verduras", "Carne guisada"], "cat": "Ternera"}, "llana": {"n": "Llana de ternera", "p": ["Corte magro", "Poca grasa", "Sabor suave"], "u": ["Filetes empanizados", "Guisada en trozos", "Rellena al horno"], "cat": "Ternera"}, "falda-churrasco": {"n": "Falda para churrasco", "p": ["Capa de grasa gustosa", "Tiras con hueso", "Sabor intenso"], "u": ["Entera a la parrilla", "Churrasco a la parrilla", "Al horno"], "cat": "Ternera"}, "falda-cocer": {"n": "Falda para cocer", "p": ["Rica en gelatina", "Ideal para deshacer", "Excelente sabor"], "u": ["Cocidos", "Caldos y sopas", "Guisada con verduras"], "cat": "Ternera"}, "chuleta-castanas": {"n": "Chuleta selecta de castañas", "p": ["Grasa dulce infiltrada", "Textura jugosa", "Sabor suave y diferente"], "u": ["A la plancha con sal", "A la parrilla", "Al horno con patatas"], "cat": "Cerdo"}, "chuleta-cerdo": {"n": "Chuleta de cerdo", "p": ["Corte clásico", "Muy jugosa", "Sabor y versatilidad"], "u": ["A la plancha con hierbas", "Al horno", "A la parrilla"], "cat": "Cerdo"}, "cinta-iberico": {"n": "Cinta de lomo ibérico", "p": ["Veteado ibérico limpio", "Carne firme y magra", "Muy fácil de preparar"], "u": ["Filetes a la plancha", "Entera al horno", "Rellena de jamón y queso"], "cat": "Cerdo"}, "filete-cerdo": {"n": "Filete de cerdo", "p": ["Carne magra", "Corte económico", "Sabor suave"], "u": ["Filetes a la plancha", "Empanizado", "Salteado"], "cat": "Cerdo"}, "pollo-entero": {"n": "Pollo entero", "p": ["Se aprovecha entero", "Económico", "Muy versátil"], "u": ["Asado entero", "Caldos y sopas", "Al horno en piezas"], "cat": "Pollo y picada"}, "alas": {"n": "Alas de pollo", "p": ["Piel crujiente", "Carne tierna", "Mil preparaciones"], "u": ["Al horno", "Fritas con salsas", "Guisadas con patatas"], "cat": "Pollo y picada"}, "picada-mixta": {"n": "Carne picada mixta", "p": ["Equilibrada y jugosa", "Fuente de proteína", "Muy versátil"], "u": ["Albóndigas", "Hamburguesas", "Filetes rusos"], "cat": "Pollo y picada"}};</script>
+</main>
+<footer class="pie">
+  <div class="pie-in">
+    <div>
+      <p class="pie-marca">Mi Ternerita</p>
+      <p class="pie-lema">O bo corte galego</p>
+    </div>
+    <div>
+      <p><a href="https://www.google.com/maps/place/Carnicer%C3%ADa+Mi+Ternerita/@43.0152565,-7.5654644,17z/data=!4m6!3m5!1s0xd31cf760169a36b:0x71256753ac66f068!8m2!3d43.0152565!4d-7.5654644" target="_blank" rel="noopener">Rúa Ourense, 73 (bajo), 27004 Lugo</a></p>
+      <p>Lunes a sábado, 9:30 a 14:30 · Domingo cerrado</p>
+    </div>
+    <div>
+      <p><a href="tel:+34609073488">609 07 34 88</a> · <a href="https://wa.me/34609073488" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p><a href="https://www.instagram.com/miternerita_73/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@miternerita73" target="_blank" rel="noopener">TikTok</a></p>
+    </div>
+  </div>
+  <p class="pie-nota">Web de muestra. Los pedidos se pagan y se recogen en la tienda.</p>
+</footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
