@@ -122,6 +122,13 @@
     var h=$('[data-hoy]'); if(h) h.textContent=dia===0?'Hoy domingo, cerrado':'Hoy abrimos de 9:30 a 14:30';
   }
 
+  // etiqueta de envío: ciudades
+  var ec=$('[data-ciudades]');
+  if(ec&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var cs=ec.dataset.ciudades.split('|'),ci=3;
+    setInterval(function(){ec.classList.add('sale');setTimeout(function(){ci=(ci+1)%cs.length;ec.textContent=cs[ci];ec.classList.remove('sale')},350)},2400);
+  }
+
   // subrayado del lema del pie
   var sub=$('[data-subraya]');
   if(sub){ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){sub.classList.add('visto');io.disconnect()}},{threshold:.6});io.observe(sub)} else sub.classList.add('visto') }
