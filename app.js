@@ -48,45 +48,89 @@
   }
 
   // página de pedido
-  var lista=$('[data-lista]');
-  if(lista){
-    function pintar(){
-      var l=leer(); $('[data-vacio]').hidden=l.length>0;
-      lista.innerHTML=l.map(function(x,i){
-        var c=x.kg?fmtKg(x.cant):(x.cant>1?x.cant+' × ':'');
-        return '<li><span>'+(x.kg?x.nombre+' · '+c:c+x.nombre)+'</span><button type="button" data-quitar="'+i+'" aria-label="Quitar '+x.nombre+'">✕</button></li>'}).join('');
+  var form=$('[data-ped]');
+  if(form){
+    var items=$$('.it',form), tk=$('[data-tk]'), vacio=$('[data-tkv]'), err=$('[data-err]');
+    var est={}; leer().forEach(function(x){est[x.id]=x.cant});
+    function fmt(it,c){var u=it.dataset.u;return u==='kg'?fmtKg(c):c+(u==='ud'?' ud':'')}
+    function paso(it){return it.dataset.u==='kg'?.5:1}
+    function guardarEst(){
+      var l=[];items.forEach(function(it){var c=est[it.dataset.id];if(c>0)l.push({id:it.dataset.id,nombre:it.dataset.n,kg:it.dataset.u==='kg',cant:c})});
+      leer().forEach(function(x){if(!items.some(function(it){return it.dataset.id===x.id}))l.push(x)});
+      guardar(l);
     }
-    lista.addEventListener('click',function(e){var q=e.target.closest('[data-quitar]');if(!q)return;var l=leer();l.splice(+q.dataset.quitar,1);guardar(l);pintar()});
-    pintar();
-
-    var f=$('[data-form]'), err=$('[data-error]'), dia=f.dia;
-    var hoy=new Date(); dia.min=hoy.toISOString().slice(0,10);
-    f.addEventListener('submit',function(e){
-      e.preventDefault(); var fallos=[];
-      [f.nombre,f.tel,f.dia].forEach(function(i){i.removeAttribute('aria-invalid')});
-      if(!f.nombre.value.trim()){fallos.push('tu nombre');f.nombre.setAttribute('aria-invalid','true')}
-      var tel=f.tel.value.replace(/\D/g,'');
-      if(tel.length<9){fallos.push('un teléfono de 9 cifras');f.tel.setAttribute('aria-invalid','true')}
-      var d=dia.value?new Date(dia.value+'T12:00'):null;
-      if(!d){fallos.push('el día de recogida');dia.setAttribute('aria-invalid','true')}
-      else if(d.getDay()===0){fallos.push('un día de lunes a sábado (el domingo cerramos)');dia.setAttribute('aria-invalid','true')}
-      var l=leer();
-      if(!l.length&&!f.notas.value.trim()) fallos.push('algo en el pedido (añádelo desde Cortes o Combos, o escríbelo en las notas)');
-      if(fallos.length){err.textContent='Falta '+fallos.join(', ')+'.';err.hidden=false;var p=f.querySelector('[aria-invalid=true]');if(p)p.focus();return}
+    function eur(x){return x.toFixed(2).replace('.',',')+' €'}
+    function pintarTk(nuevoId){
+      var html='',tot=0,n=0;
+      items.forEach(function(it){
+        var c=est[it.dataset.id]||0, o=$('output',it);
+        o.textContent=c?fmt(it,c):'—'; it.classList.toggle('activo',c>0);
+        if(!c)return; n++;
+        var pr=it.dataset.precio?+it.dataset.precio*c:0; tot+=pr;
+        html+='<li'+(it.dataset.id===nuevoId?' class="nuevo"':'')+'><span class="q">'+fmt(it,c)+'</span><span>'+it.dataset.n+'</span><span class="p">'+(pr?eur(pr):'')+'</span></li>';
+      });
+      var otros=form.otros.value.trim();
+      if(otros){n++;html+='<li><span class="q">+</span><span>'+otros.replace(/</g,'&lt;')+'</span><span></span></li>'}
+      tk.innerHTML=html; vacio.hidden=n>0; $('[data-tot]').textContent=eur(tot);
+      $('[data-prep]').textContent=form.prep.value+(form.separado.checked?', envasado por separado':'');
+      var d=form.dia.value?new Date(form.dia.value+'T12:00'):null;
+      $('[data-rec]').textContent=d?d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})+(form.hora.value?', '+form.hora.value:''):'Sin elegir';
+    }
+    items.forEach(function(it){$$('[data-m]',it).forEach(function(bt){bt.addEventListener('click',function(){
+      var c=(est[it.dataset.id]||0)+paso(it)*(+bt.dataset.m); est[it.dataset.id]=Math.max(0,Math.round(c*10)/10);
+      guardarEst(); pintarTk(+bt.dataset.m>0?it.dataset.id:null);
+    })})});
+    form.addEventListener('input',function(){pintarTk()}); form.addEventListener('change',function(){pintarTk()});
+    var ahora=new Date();
+    $('[data-fecha]').textContent=ahora.toLocaleDateString('es-ES')+' · '+ahora.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+    form.dia.min=ahora.toISOString().slice(0,10);
+    form.dia.addEventListener('change',function(){var o=form.hora.options[0];o.textContent=form.dia.value?'Elige la hora':'Elige primero el día'});
+    pintarTk();
+    $('[data-enviar]').addEventListener('click',function(){
+      var f=[]; [form.nombre,form.tel,form.dia,form.hora].forEach(function(i){i.removeAttribute('aria-invalid')});
+      var hay=items.some(function(it){return est[it.dataset.id]>0})||form.otros.value.trim();
+      if(!hay)f.push('elegir algo');
+      var d=form.dia.value?new Date(form.dia.value+'T12:00'):null;
+      if(!d){f.push('el día');form.dia.setAttribute('aria-invalid','true')}
+      else if(d.getDay()===0){f.push('un día de lunes a sábado');form.dia.setAttribute('aria-invalid','true')}
+      if(!form.hora.value){f.push('la hora');form.hora.setAttribute('aria-invalid','true')}
+      if(!form.nombre.value.trim()){f.push('tu nombre');form.nombre.setAttribute('aria-invalid','true')}
+      if(form.tel.value.replace(/\D/g,'').length<9){f.push('un teléfono válido');form.tel.setAttribute('aria-invalid','true')}
+      if(f.length){err.textContent='Falta '+f.join(', ')+'.';err.hidden=false;var q=form.querySelector('[aria-invalid=true]');if(q)q.focus();return}
       err.hidden=true;
-      var dd=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
-      var txt='Hola, quiero hacer un pedido para recoger en la tienda.\n\n'+
-        l.map(function(x){return '- '+(x.kg?x.nombre+': '+fmtKg(x.cant):(x.cant>1?x.cant+' x ':'')+x.nombre)}).join('\n')+
-        (f.notas.value.trim()?'\n\nNotas: '+f.notas.value.trim():'')+
-        '\n\nRecogida: '+dd+', '+f.hora.value+'\nNombre: '+f.nombre.value.trim()+'\nTeléfono: '+f.tel.value.trim()+
-        '\n\nQuedo a la espera de vuestra confirmación.';
+      var lin=[];items.forEach(function(it){var c=est[it.dataset.id];if(c>0)lin.push('- '+fmt(it,c)+' · '+it.dataset.n)});
+      var txt='Hola, quiero hacer un pedido para recoger en la tienda.\n\n'+lin.join('\n')+
+        (form.otros.value.trim()?'\n- Además: '+form.otros.value.trim():'')+
+        '\n\nPreparado: '+form.prep.value+(form.separado.checked?', cada cosa envasada por separado':'')+
+        '\nRecogida: '+d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+' a las '+form.hora.value+
+        '\nNombre: '+form.nombre.value.trim()+'\nTeléfono: '+form.tel.value.trim()+'\n\nQuedo a la espera de vuestra confirmación.';
       window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
     });
   }
 
+  // horario: estado y día de hoy (hora de Lugo)
+  var est2=$('[data-estado]');
+  if(est2){
+    var t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'}));
+    var dia=t.getDay(), min=t.getHours()*60+t.getMinutes(), abre=570, cierra=870;
+    var abierto=dia!==0&&min>=abre&&min<cierra, txt;
+    if(abierto) txt='Abierto ahora · cerramos a las 14:30';
+    else if(dia!==0&&min<abre) txt='Cerrado · abrimos hoy a las 9:30';
+    else txt='Cerrado · abrimos '+((dia===6||dia===0)?'el lunes':'mañana')+' a las 9:30';
+    est2.classList.add(abierto?'abierto':'cerrado'); $('b',est2).textContent=txt;
+    var li=$('.semana [data-dia="'+dia+'"]'); if(li) li.classList.add('hoy');
+    var h=$('[data-hoy]'); if(h) h.textContent=dia===0?'Hoy domingo, cerrado':'Hoy abrimos de 9:30 a 14:30';
+  }
+
+  // subrayado del lema del pie
+  var sub=$('[data-subraya]');
+  if(sub){ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){sub.classList.add('visto');io.disconnect()}},{threshold:.6});io.observe(sub)} else sub.classList.add('visto') }
+
   // mapa bajo petición
   var bm=$('[data-cargar-mapa]');
   if(bm) bm.addEventListener('click',function(){
-    $('[data-mapa]').innerHTML='<iframe title="Mapa de Mi Ternerita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Carnicer%C3%ADa+Mi+Ternerita,+R%C3%BAa+Ourense+73,+Lugo&output=embed"></iframe>';
+    var m=$('[data-mapa]'); var f=document.createElement('iframe');
+    f.title='Mapa de Mi Ternerita'; f.loading='lazy'; f.referrerPolicy='no-referrer-when-downgrade';
+    f.src='https://www.google.com/maps?q=Carnicer%C3%ADa+Mi+Ternerita,+R%C3%BAa+Ourense+73,+Lugo&output=embed'; m.appendChild(f);
   });
 })();

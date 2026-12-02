@@ -11,7 +11,7 @@
 <meta property="og:image" content="img/fachada-1400.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body data-page="cortes.html">
 <a class="saltar" href="#main">Saltar al contenido</a>
@@ -21,7 +21,7 @@
     <button class="burger" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menú</span></button>
     <nav id="menu" class="menu">
       <a href="./">Inicio</a><a href="cortes.html" aria-current=page>Cortes</a><a href="combos.html">Combos</a><a href="tienda.html">La tienda</a>
-      <a class="menu-pedido" href="pedido.html">Tu pedido <b class="cuenta" data-cuenta hidden>0</b></a>
+      <a class="menu-pedido" href="pedido.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 8h14l-1 13H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg><span>Haz tu pedido</span><b class="cuenta" data-cuenta hidden>0</b></a>
     </nav>
   </div>
 </header>
@@ -59,28 +59,31 @@
   <div class="cont">
     <h2>Hay más en la vitrina</h2>
     <p>Jarrete, costilla, conejo, zancos, raxo, zorza, chorizos, panceta, charcutería y quesos. Si buscas algo concreto, apúntalo en las notas del pedido o pregúntanos.</p>
-    <p class="otros-pais">¿Lo llamas de otra forma en tu país? Dinos el nombre que usas y te decimos cuál es aquí.</p>
   </div>
 </section>
 <script>window.CORTES={"chuleta-ternera": {"n": "Chuleta de ternera", "p": ["Excelente presentación", "Muy buen sabor", "Equilibrio ideal"], "u": ["Chuletón a la brasa", "A la sartén con mantequilla", "Asada con sal"], "cat": "Ternera"}, "solomillo": {"n": "Solomillo de ternera", "p": ["Corte tierno", "Carne magra", "Textura suave y sedosa"], "u": ["Filetes a la plancha", "Empanizado", "Medallones"], "cat": "Ternera"}, "cadera": {"n": "Cola o cadera", "p": ["Corte de alta calidad", "Jugoso y magro", "Gran versatilidad"], "u": ["Filetes a la plancha", "Salteados con verduras", "Churrascos tiernos"], "cat": "Ternera"}, "contra": {"n": "Contra de ternera", "p": ["Pieza grande y limpia", "Bajo contenido en grasa", "Alto rendimiento"], "u": ["Filetes a la plancha", "Empanizados", "Filetes para cachopos"], "cat": "Ternera"}, "pez": {"n": "Pez de ternera", "p": ["Pieza magra", "Sin nervios centrales", "Textura muy tierna"], "u": ["Filetes a la plancha", "Al horno con verduras", "Carne guisada"], "cat": "Ternera"}, "llana": {"n": "Llana de ternera", "p": ["Corte magro", "Poca grasa", "Sabor suave"], "u": ["Filetes empanizados", "Guisada en trozos", "Rellena al horno"], "cat": "Ternera"}, "falda-churrasco": {"n": "Falda para churrasco", "p": ["Capa de grasa gustosa", "Tiras con hueso", "Sabor intenso"], "u": ["Entera a la parrilla", "Churrasco a la parrilla", "Al horno"], "cat": "Ternera"}, "falda-cocer": {"n": "Falda para cocer", "p": ["Rica en gelatina", "Ideal para deshacer", "Excelente sabor"], "u": ["Cocidos", "Caldos y sopas", "Guisada con verduras"], "cat": "Ternera"}, "chuleta-castanas": {"n": "Chuleta selecta de castañas", "p": ["Grasa dulce infiltrada", "Textura jugosa", "Sabor suave y diferente"], "u": ["A la plancha con sal", "A la parrilla", "Al horno con patatas"], "cat": "Cerdo"}, "chuleta-cerdo": {"n": "Chuleta de cerdo", "p": ["Corte clásico", "Muy jugosa", "Sabor y versatilidad"], "u": ["A la plancha con hierbas", "Al horno", "A la parrilla"], "cat": "Cerdo"}, "cinta-iberico": {"n": "Cinta de lomo ibérico", "p": ["Veteado ibérico limpio", "Carne firme y magra", "Muy fácil de preparar"], "u": ["Filetes a la plancha", "Entera al horno", "Rellena de jamón y queso"], "cat": "Cerdo"}, "filete-cerdo": {"n": "Filete de cerdo", "p": ["Carne magra", "Corte económico", "Sabor suave"], "u": ["Filetes a la plancha", "Empanizado", "Salteado"], "cat": "Cerdo"}, "pollo-entero": {"n": "Pollo entero", "p": ["Se aprovecha entero", "Económico", "Muy versátil"], "u": ["Asado entero", "Caldos y sopas", "Al horno en piezas"], "cat": "Pollo y picada"}, "alas": {"n": "Alas de pollo", "p": ["Piel crujiente", "Carne tierna", "Mil preparaciones"], "u": ["Al horno", "Fritas con salsas", "Guisadas con patatas"], "cat": "Pollo y picada"}, "picada-mixta": {"n": "Carne picada mixta", "p": ["Equilibrada y jugosa", "Fuente de proteína", "Muy versátil"], "u": ["Albóndigas", "Hamburguesas", "Filetes rusos"], "cat": "Pollo y picada"}};</script>
 </main>
 <footer class="pie">
   <div class="pie-in">
-    <div>
-      <p class="pie-marca">Mi Ternerita</p>
-      <p class="pie-lema">O bo corte galego</p>
+    <p class="pie-lema" data-subraya>O bo corte galego</p>
+    <div class="pie-g">
+      <div>
+        <p class="pie-marca">Mi Ternerita</p>
+        <p>Carnicería en Lugo. Ternera, cerdo, pollo, elaborados y combos.</p>
+      </div>
+      <div>
+        <h2 class="pie-t">Dónde</h2>
+        <p><a href="https://www.google.com/maps/place/Carnicer%C3%ADa+Mi+Ternerita/@43.0152565,-7.5654644,17z/data=!4m6!3m5!1s0xd31cf760169a36b:0x71256753ac66f068!8m2!3d43.0152565!4d-7.5654644" target="_blank" rel="noopener">Rúa Ourense, 73 (bajo)<br>27004 Lugo</a></p>
+      </div>
+      <div>
+        <h2 class="pie-t">Horario</h2>
+        <p>Lunes a sábado, 9:30 a 14:30<br>Domingo cerrado</p>
+      </div>
     </div>
-    <div>
-      <p><a href="https://www.google.com/maps/place/Carnicer%C3%ADa+Mi+Ternerita/@43.0152565,-7.5654644,17z/data=!4m6!3m5!1s0xd31cf760169a36b:0x71256753ac66f068!8m2!3d43.0152565!4d-7.5654644" target="_blank" rel="noopener">Rúa Ourense, 73 (bajo), 27004 Lugo</a></p>
-      <p>Lunes a sábado, 9:30 a 14:30 · Domingo cerrado</p>
-    </div>
-    <div>
-      <p><a href="tel:+34609073488">609 07 34 88</a> · <a href="https://wa.me/34609073488" target="_blank" rel="noopener">WhatsApp</a></p>
-      <p><a href="https://www.instagram.com/miternerita_73/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@miternerita73" target="_blank" rel="noopener">TikTok</a></p>
-    </div>
+    <div class="pills"><a class="pill" href="https://wa.me/34609073488" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a><a class="pill" href="tel:+34609073488"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span>609 07 34 88</span></a><a class="pill" href="https://www.instagram.com/miternerita_73/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a><a class="pill" href="https://www.tiktok.com/@miternerita73" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7 7 0 0 1-3.9-1.2v6.3A5.9 5.9 0 1 1 10.7 9v3.1a2.9 2.9 0 1 0 2.9 2.9V3h3Z"/></svg><span>TikTok</span></a><a class="pill" href="https://www.google.com/maps/place/Carnicer%C3%ADa+Mi+Ternerita/@43.0152565,-7.5654644,17z/data=!4m6!3m5!1s0xd31cf760169a36b:0x71256753ac66f068!8m2!3d43.0152565!4d-7.5654644" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Cómo llegar</span></a></div>
+    <p class="pie-nota">Web de muestra · Los pedidos se confirman por WhatsApp, se pagan y se recogen en la tienda.</p>
   </div>
-  <p class="pie-nota">Web de muestra. Los pedidos se pagan y se recogen en la tienda.</p>
 </footer>
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>
