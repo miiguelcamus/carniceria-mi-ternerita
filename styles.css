@@ -1,5 +1,5 @@
 @font-face{font-family:"DM Serif Display";font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
 
 :root{
   --negro:#332f2a;
@@ -16,8 +16,8 @@
   --tiza-2:#c9c3b6;
   --carne:#8e2b25;
   --slab:"DM Serif Display",Georgia,serif;
-  --mano:"Inter",system-ui,sans-serif;
-  --sans:"Inter",system-ui,sans-serif;
+  --mano:"Schibsted Grotesk",system-ui,sans-serif;
+  --sans:"Schibsted Grotesk",system-ui,sans-serif;
   --cont:1160px;
 }
 *{box-sizing:border-box}
