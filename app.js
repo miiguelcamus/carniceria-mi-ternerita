@@ -118,7 +118,7 @@
     else if(dia!==0&&min<abre) txt='Cerrado · abrimos hoy a las 9:30';
     else txt='Cerrado · abrimos '+((dia===6||dia===0)?'el lunes':'mañana')+' a las 9:30';
     est2.classList.add(abierto?'abierto':'cerrado'); $('b',est2).textContent=txt;
-    var li=$('.semana [data-dia="'+dia+'"]'); if(li) li.classList.add('hoy');
+    var li=$('.hor [data-dia="'+dia+'"]'); if(li) li.classList.add('hoy');
     var h=$('[data-hoy]'); if(h) h.textContent=dia===0?'Hoy domingo, cerrado':'Hoy abrimos de 9:30 a 14:30';
   }
 
