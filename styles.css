@@ -69,7 +69,8 @@ p{margin:0 0 1em;max-width:62ch}
 /* cabecera */
 .cab{position:sticky;top:0;z-index:20;background:rgba(51,47,42,.95);backdrop-filter:blur(6px);border-bottom:1px solid rgba(201,164,76,.35)}
 .cab-in{max-width:var(--cont);margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.marca{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.marca{text-decoration:none;display:flex;align-items:center;gap:12px;line-height:1}
+.marca-logo{width:48px;height:48px;flex:none}
 .marca-1{font:400 1.55rem/1 var(--slab);color:var(--oro);letter-spacing:.02em}
 .marca-2{font-size:.82rem;color:var(--tiza-2);margin-top:4px}
 .menu{display:flex;align-items:center;gap:4px}
@@ -273,7 +274,7 @@ svg{width:1.15em;height:1.15em;flex:none}
 .tk::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:
   linear-gradient(-45deg,transparent 7px,#f7f1e7 0) 0 0/14px 10px repeat-x,linear-gradient(45deg,transparent 7px,#f7f1e7 0) 7px 0/14px 10px repeat-x}
 .tk-h{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:2px dashed rgba(42,33,28,.25)}
-.tk-logo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--negro);color:var(--oro);font:400 1.05rem var(--slab)}
+.tk-logo{width:44px;height:44px;border-radius:50%;background:var(--negro);padding:4px}
 .tk-n{font:400 1.35rem/1 var(--slab);margin:0}
 .tk-s{margin:4px 0 0;font-size:.88rem;color:#6d5e54}
 .tk-f{font-size:.88rem;color:#6d5e54;margin:12px 0 6px;font-variant-numeric:tabular-nums}
